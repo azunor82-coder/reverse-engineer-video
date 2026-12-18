@@ -24,6 +24,15 @@ Styles that have nothing in common, same skill:
 
 Credit for the visual language goes to those creators. The stories, code, scenes, figure rig and sound are original; no frames, footage or audio from the channels are included. The Simply Animated example uses a royalty-free Pixabay track (link in its README).
 
+## About this copy
+
+This repository is a copy of [Bajanpunkw/reverse-engineer-video](https://github.com/Bajanpunkw/reverse-engineer-video) (MIT, original history kept), with two fixes:
+
+- `scripts/render.cjs` could not find three.js 0.170: its `package.json` is not in the package's `exports`, so `/three/build/three.module.js` was served as 404 and every render waited for `window.READY` until it timed out. It now falls back to three's main entry.
+- On a Claude Code cloud session the pre-installed Chromium (`/opt/pw-browsers/chromium`) is used: `setup.sh` skips puppeteer's Chrome download and `render.cjs` launches that Chromium when `CHROME` is not set.
+
+`package-lock.json` pins the versions that passed `doctor.sh`.
+
 ## Heads-up: this is my first public skill
 
 I'm not a seasoned skill author: this is the first skill I'm sharing. It worked end to end on my machine for the videos above, but on yours something may break: a different OS, a different Node or Python version, a missing library, a path the scripts don't expect.
